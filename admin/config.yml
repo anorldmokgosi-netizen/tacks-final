@@ -1,0 +1,57 @@
+backend:
+  name: git-gateway
+  branch: main
+
+media_folder: "static/uploads"
+public_folder: "/uploads"
+
+site_url: "https://your-netlify-site.netlify.app"
+
+collections:
+  - name: "homepage"
+    label: "Homepage"
+    files:
+      - file: "content/homepage.yml"
+        label: "Homepage Content"
+        name: "homepage"
+        fields:
+          - { label: "Hero Title", name: "hero_title", widget: "string" }
+          - { label: "Hero Subtitle", name: "hero_subtitle", widget: "string" }
+          - { label: "Hero Video", name: "hero_video", widget: "string" }
+          - { label: "Logo", name: "logo", widget: "image" }
+          - { label: "Why Us - intro", name: "why_intro", widget: "markdown" }
+          - { label: "Footer Text", name: "footer_text", widget: "markdown" }
+          - { label: "Contact Email", name: "contact_email", widget: "string" }
+          - { label: "Contact Address", name: "contact_address", widget: "string" }
+          - { label: "Contact Phones", name: "contact_phones", widget: "list", field: { label: "Phone", name: "phone", widget: "string" } }
+          - { label: "Social Links", name: "social", widget: "list", fields: [ { label: "Platform", name: "platform", widget: "string" }, { label: "URL", name: "url", widget: "string" } ] }
+
+  - name: "packages"
+    label: "Packages"
+    folder: "content/packages"
+    create: true
+    slug: "{{slug}}"
+    fields:
+      - { label: "Title", name: "title", widget: "string" }
+      - { label: "Slug", name: "slug", widget: "string" }
+      - { label: "Banner Image", name: "banner_image", widget: "image" }
+      - { label: "Card Image", name: "card_image", widget: "image" }
+      - { label: "Gallery", name: "gallery", widget: "list", field: { label: "Image", name: "image", widget: "image" } }
+      - { label: "Price", name: "price", widget: "string" }
+      - { label: "Duration", name: "duration", widget: "string" }
+      - { label: "Group Size", name: "group_size", widget: "string" }
+      - { label: "Highlights", name: "highlights", widget: "list", field: { label: "Highlight", name: "highlight", widget: "string" } }
+      - { label: "Availability", name: "availability", widget: "list", fields: [ { label: "Date", name: "date", widget: "string" }, { label: "Spaces", name: "spaces", widget: "number" }, { label: "Status", name: "status", widget: "string" } ] }
+      - { label: "Daily Itinerary", name: "daily_itinerary", widget: "list", fields: [ { label: "Day", name: "day", widget: "string" }, { label: "Title", name: "title", widget: "string" }, { label: "Description", name: "description", widget: "text" } ] }
+      - { label: "Accommodation Overview", name: "accommodation_overview", widget: "markdown" }
+      - { label: "Accommodation Image", name: "accommodation_image", widget: "image" }
+      - { label: "Body", name: "body", widget: "markdown" }
+
+  - name: "navigation"
+    label: "Navigation"
+    files:
+      - file: "content/navigation.yml"
+        label: "Main Navigation"
+        name: "nav"
+        fields:
+          - { label: "Menu Items", name: "menu", widget: "list", fields: [ { label: "Label", name: "label", widget: "string" }, { label: "URL", name: "url", widget: "string" } ] }
